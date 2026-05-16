@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>BiRAGAS Investor Pitch Guide v2 — With Audio Narration</title>
-<!-- build-id: 20260516-012250Z | v2 with audio narration | ava-multilingual-neural -->
+<!-- build-id: 20260516-070453Z | v2 with audio narration | ava-multilingual-neural -->
 <meta name="description" content="BiRAGAS Investor Pitch Playbook with natural-voice audio narration for every section. Causal AI drug discovery platform.">
 <style>
   html, body, #root { height: 100%; margin: 0; padding: 0; }
@@ -269,18 +269,24 @@ function BiRAGASPitchGuide() {
   const [activeSection, setActiveSection] = useState(0);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const audioRef = useRef(null);
-  // Play audio when section changes and audio is enabled
+  // Play audio when active section/objection/tab changes and audio is enabled
   useEffect(() => {
     const a = audioRef.current;
     if (!a) return;
-    if (audioEnabled && tab === "narrative") {
-      const sectionId = sections[activeSection].id;
-      a.src = `audio/${sectionId}.mp3`;
+    if (!audioEnabled) { a.pause(); return; }
+    let src = null;
+    if (tab === "narrative") {
+      src = `audio/${sections[activeSection].id}.mp3`;
+    } else if (tab === "objections" && activeObj !== null) {
+      src = `audio/obj_${activeObj}.mp3`;
+    }
+    if (src) {
+      a.src = src;
       a.play().catch(() => {});
     } else {
       a.pause();
     }
-  }, [activeSection, audioEnabled, tab]);
+  }, [activeSection, activeObj, audioEnabled, tab]);
   const [activeObj, setActiveObj] = useState(null);
   const [tab, setTab] = useState("narrative");
 
