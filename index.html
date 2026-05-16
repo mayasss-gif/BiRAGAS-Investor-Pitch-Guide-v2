@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>BiRAGAS Investor Pitch Guide v2 — With Audio Narration</title>
+<!-- build-id: 20260516-012250Z | v2 with audio narration | ava-multilingual-neural -->
+<meta name="description" content="BiRAGAS Investor Pitch Playbook with natural-voice audio narration for every section. Causal AI drug discovery platform.">
+<style>
+  html, body, #root { height: 100%; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #FAFAF7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  #boot {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: #0A0A0A; color: #F5F0E8;
+    z-index: 0;
+  }
+  #boot .logo { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: #F5F0E8; }
+  #boot .tag  { font-size: 11px; color: #888; margin-top: 8px; letter-spacing: 2px; font-family: monospace; }
+  #boot .spinner {
+    margin-top: 24px;
+    width: 22px; height: 22px;
+    border: 2px solid #333;
+    border-top-color: #C8102E;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="boot">
+  <div class="logo">BiRAGAS</div>
+  <div class="tag">INVESTOR PITCH GUIDE · V2 · LOADING</div>
+  <div class="spinner"></div>
+</div>
+
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react,env">
+const { useState, useEffect, useRef } = React;
+
+const sections = [
+  {
+    id: "hook",
+    label: "The Hook",
+    subtitle: "Open with the wound, not the solution",
+    color: "#C8102E",
+    content: {
+      headline: "The $2 Billion Coin Flip",
+      body: `Every major drug that fails in Phase III costs the sponsoring company an average of $2 billion and a decade of work. The dirty secret of pharmaceutical R&D is that most of those failures aren't random — they're predictable. The wrong target was chosen at the very beginning, based on correlation data that looked like causation.
+
+The industry has known this for years. It just hasn't had a tool to solve it.
+
+That's the opening. Don't lead with the technology. Lead with the pain. Every investor who has touched pharma or biotech knows the failure rate is catastrophic — 90% of drugs that enter clinical trials never reach patients. You're not pitching a product. You're pitching the antidote to the most expensive problem in all of science.`,
+      tactics: [
+        "Open with the failure rate statistic — 90% of clinical trials fail",
+        "Name the root cause: wrong target selection from correlation-only data",
+        "Let that sit. Don't rush to the solution.",
+        "Then say: 'BiRAGAS was built specifically to fix this.'"
+      ]
+    }
+  },
+  {
+    id: "problem",
+    label: "The Problem",
+    subtitle: "Make the enemy concrete and costly",
+    color: "#1A1A2E",
+    content: {
+      headline: "Correlation Is Not a Business Strategy",
+      body: `The entire biomedical research infrastructure — genomics platforms, sequencing tools, expression profiling — generates association data. It tells you that Gene A and Gene B move together in disease. It cannot tell you which one is the driver and which is a passenger.
+
+This distinction is worth billions. A drug that targets a passenger gene will never work, no matter how well it's designed. And the FDA is getting stricter: they now require mechanistic, causal evidence to support therapeutic claims — not just correlation data.
+
+The problem has three dimensions investors can hold:
+1. Scientific: biology is a causal system, but it's been studied with correlation tools
+2. Financial: wrong targets = failed trials = destroyed capital
+3. Regulatory: the FDA is raising the bar, and most platforms aren't built to clear it`,
+      tactics: [
+        "Use a concrete analogy: 'Smoke correlates with lung cancer, but treating the smoke doesn't cure the cancer. You have to find the actual driver.'",
+        "Cite the FDA guidance shift — regulatory tailwind is an investor comfort signal",
+        "Quantify: $2B per failed drug, 90% trial failure rate, 10+ year timelines",
+        "Frame the incumbent tools (genomics platforms, standard ML) as the problem, not the solution"
+      ]
+    }
+  },
+  {
+    id: "solution",
+    label: "The Solution",
+    subtitle: "Explain the 'how' without losing the room",
+    color: "#0D6E6E",
+    content: {
+      headline: "From Correlation to Causation — at Scale",
+      body: `BiRAGAS — the Biological Retrieval-Augmented Generation Assessment System — is the first scientist-guided AI platform purpose-built to identify causal relationships between molecular entities, not associations.
+
+The platform integrates four independent biological data streams into a unified causal graph: transcriptomics, genetics (GWAS/eQTL data), CRISPR perturbation experiments, and curated biological databases. No single data type is enough. It's the convergence of all four that produces high-confidence causal claims.
+
+Every finding gets a Causal Confidence Score — Tier 1 (Driver), Tier 2 (Strong Candidate), Tier 3 (Candidate). Every output ships with a full regulatory evidence dossier, ready for FDA submission.
+
+For non-technical investors, the analogy that lands: 'Think of it like a court of law. Most biomedical platforms are giving you circumstantial evidence — Gene A was at the scene. BiRAGAS is building a case with eyewitness testimony, forensic evidence, motive, and a timeline. It only names a suspect when the full body of evidence converges.'`,
+      tactics: [
+        "Lead with the business output, not the algorithm: 'ranked target list with FDA-ready evidence package'",
+        "Use the courtroom analogy for lay investors; reserve technical depth for scientific diligence",
+        "Emphasize the four-stream convergence — this is the moat. It's not one clever algorithm, it's architecture",
+        "Show the Causal Confidence Score framework — it makes the output feel rigorous and defensible"
+      ]
+    }
+  },
+  {
+    id: "market",
+    label: "The Market",
+    subtitle: "Paint the size, then prove the timing",
+    color: "#2D2D44",
+    content: {
+      headline: "A $44 Billion Market at an Inflection Point",
+      body: `The AI drug discovery market was $3.1 billion in 2025 and is projected to reach $43.9 billion by 2035 — a 30%+ CAGR. But the number that matters more is context: the broader drug discovery market is $72 billion today, growing to $174 billion by 2035.
+
+BiRAGAS doesn't need to own AI drug discovery broadly. It occupies a specific, defensible niche: causal target identification and validation — the highest-stakes, highest-leverage step in the entire pipeline.
+
+The timing signal is critical for investors: in 2026, an estimated 15-20 AI-originated drugs will enter pivotal trials. Multiple analysts put 60%+ probability on the first AI-designed drug receiving regulatory approval by 2027. The proof-of-concept moment for the whole category is arriving now. The window to back the infrastructure layer is open — but not for long.
+
+The customer base is also diversifying rapidly: 270+ pharma and biotech companies now have active AI drug discovery programs, up from fewer than 80 in 2020. BiRAGAS can sell to all of them.`,
+      tactics: [
+        "Lead with the TAM but don't dwell — sophisticated investors know these numbers are projections",
+        "The inflection point argument is more powerful: 'The market is about to validate publicly, and we're already positioned inside it'",
+        "Break the customer base into three tiers: Big Pharma (enterprise platform), Mid-size Biotech (modular licensing), CROs and Academia (project-based access)",
+        "Emphasize the fragmentation: top 5 players held only 11.8% market share in 2025 — no dominant platform yet"
+      ]
+    }
+  },
+  {
+    id: "model",
+    label: "Business Model",
+    subtitle: "Show how money flows in — and compounds",
+    color: "#5C3D2E",
+    content: {
+      headline: "Modular Licensing with Enterprise Ceiling",
+      body: `BiRAGAS is structured as a modular licensing platform — one of the most capital-efficient SaaS-adjacent models in biotech infrastructure. Four distinct licensable modules:
+
+• Causal Engine — core causal discovery, DAG construction, regulatory evidence packages
+• CRISPR Suite — perturbation validation and screening analysis  
+• Drug Agent — translates targets into full therapeutic landscape across 8.6M biological vectors
+• BiRAGAS Toolkit — broader analytical infrastructure
+
+Available individually or as a full enterprise platform. This creates multiple entry points: a mid-size biotech might start with the Causal Engine on a single program; a large pharma might license the full platform enterprise-wide.
+
+The compounding dynamic: once a pharma partner integrates BiRAGAS into their discovery workflow, switching costs are high. The platform learns their data. The evidence dossiers become part of their regulatory filings. This is sticky revenue.
+
+Adjacent revenue stream: the Aptamer platform is a separate commercial engine — already generating published science, with applications in diagnostics, therapeutics, and notably, food safety (peanut allergen neutralization, which opens an entirely different buyer category).`,
+      tactics: [
+        "Frame it as 'biotech infrastructure SaaS' — investors understand that model and its multiples",
+        "Emphasize the switching cost narrative: integration into regulatory filings creates durable lock-in",
+        "The modular structure means land-and-expand is the natural motion — start with one module, grow to enterprise",
+        "The Aptamer platform is a bonus asset: separate revenue, different buyers, de-risks the story"
+      ]
+    }
+  },
+  {
+    id: "moat",
+    label: "The Moat",
+    subtitle: "Why this can't be easily replicated",
+    color: "#1E3A5F",
+    content: {
+      headline: "Architecture Is the Defensibility",
+      body: `The competitive moat in BiRAGAS is not a single algorithm — it's the multi-modal architecture and the scientific rigor baked into every validation layer.
+
+Competitors in the AI drug discovery space (Recursion, Insilico, Schrödinger) are largely focused on molecular design and optimization — what happens after a target is selected. BiRAGAS operates upstream, at the target identification and causal validation step. It's not competing with them. It's the layer they would need.
+
+The four-stream convergence model is genuinely hard to replicate: it requires simultaneous expertise in transcriptomics, statistical genetics (Mendelian Randomization), CRISPR perturbation science, and causal inference mathematics. That's an unusual combination. And the Causal Confidence Scoring system — which synthesizes across all four streams — is proprietary methodology.
+
+The regulatory alignment is also a moat: BiRAGAS outputs are structured for FDA submission. Building that evidence architecture takes years of understanding how the FDA thinks. It can't be shortcut.
+
+Finally: the company is founded and led by a physician-scientist (Mohamad Ayass, MD) who built the platform from clinical practice — understanding what physicians actually need from molecular evidence. That domain specificity is hard to manufacture.`,
+      tactics: [
+        "Position against the competition by placing BiRAGAS upstream — not fighting for the same space",
+        "The 'we're the layer they need' framing makes large incumbents potential partners, not just threats",
+        "Emphasize the regulatory architecture moat — this is something investors rarely think about but FDA alignment is a genuine barrier to entry",
+        "The physician-scientist founder narrative matters: he built this because he needed it clinically, not because he saw a market"
+      ]
+    }
+  },
+  {
+    id: "ask",
+    label: "The Ask",
+    subtitle: "Close with clarity and conviction",
+    color: "#2C2C2C",
+    content: {
+      headline: "Three Catalysts. Three Re-Rating Events. One Pre-Institutional Window.",
+      body: `SAFE bridge round. Y Combinator post-money form. 20% discount. No valuation cap. Rolling close.
+
+Capital funds three discrete catalysts before the institutional Series A prices.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+① COMMERCIAL TEAM BUILD-OUT
+Two senior pharma BD, one CCO, two field engineers, one reimbursement lead.
+
+RE-RATING  ›  3 pharma anchors signed + first LDT commercial launch.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+② DATA PARTNERSHIP EXPANSION
+Two AMC MSAs. Bio-RAG corpus 8.6M → 15M vectors. RWE access via two payer-aligned systems.
+
+RE-RATING  ›  2 AMC MSAs executed + 15M-vector multi-institutional corpus.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+③ FIRST-IN-CLASS COMPANION DIAGNOSTIC CO-DEVELOPMENT
+Top-20 pharma co-dev. FLT3/IDH/menin AML or autoimmune biologic-responder. Upfront + milestones + per-test royalty.
+
+RE-RATING  ›  Executed Co-Dx agreement with disclosed milestone schedule.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+THE RE-RATING MATH
+
+① +1.5–2.5× platform multiple   →   $60M to $110–140M
+② +0.5–1.0× incremental         →   $110M to $150–180M
+③ +2–3× commercial inflection   →   $150M to $350–500M
+
+A SAFE today converts against a ~5× re-rate, compounded by the 20% discount and 1.25× share advantage.
+
+THE BET
+
+The bet is on this team executing three concrete milestones in twelve months. That is what the 20% discount compensates.
+
+We're not building another AI that finds associations.
+We're building the infrastructure that finally tells biology's actual story.`,
+      tactics: []
+    }
+  }
+];
+
+const objections = [
+  {
+    q: "How is this different from existing AI drug discovery platforms?",
+    a: "Most platforms — Recursion, Insilico, Schrödinger — focus on molecular design after a target is chosen. BiRAGAS operates upstream: it finds and validates the target itself, using causal inference rather than correlation. It's the layer those platforms need but don't have."
+  },
+  {
+    q: "The market is crowded. Why will this win?",
+    a: "The market is crowded in molecular optimization. The causal target identification space is not. And crucially, the FDA is now explicitly requiring mechanistic causal evidence — a regulatory shift that favors BiRAGAS architecturally and leaves most competitors exposed."
+  },
+  {
+    q: "Is the science proven?",
+    a: "The company has peer-reviewed publications in transcriptomics and aptamer science, including published case reports of treatment decisions guided by their platform. The methodologies — Mendelian Randomization, CRISPR perturbation validation, causal DAG construction — are established in the scientific literature. BiRAGAS combines them in a novel architecture."
+  },
+  {
+    q: "What's the path to revenue?",
+    a: "Modular licensing to pharma and biotech is the primary revenue motion — a land-and-expand model with high switching costs once integrated into regulatory workflows. The Aptamer platform is a second commercial track with different buyers and shorter sales cycles."
+  },
+  {
+    q: "Why now? Why hasn't this been done before?",
+    a: "Three things converged: AI computing power at scale (made causal graph construction tractable), large public datasets — GWAS, DepMap, CRISPR screens — becoming available, and FDA guidance explicitly demanding causal evidence. The scientific concepts aren't new. The conditions to operationalize them at scale are."
+  }
+];
+
+function BiRAGASPitchGuide() {
+  const [activeSection, setActiveSection] = useState(0);
+  const [audioEnabled, setAudioEnabled] = useState(false);
+  const audioRef = useRef(null);
+  // Play audio when section changes and audio is enabled
+  useEffect(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    if (audioEnabled && tab === "narrative") {
+      const sectionId = sections[activeSection].id;
+      a.src = `audio/${sectionId}.mp3`;
+      a.play().catch(() => {});
+    } else {
+      a.pause();
+    }
+  }, [activeSection, audioEnabled, tab]);
+  const [activeObj, setActiveObj] = useState(null);
+  const [tab, setTab] = useState("narrative");
+
+  const section = sections[activeSection];
+
+  return (
+    <div style={{
+      fontFamily: "'Georgia', 'Times New Roman', serif",
+      background: "#0A0A0A",
+      minHeight: "100vh",
+      color: "#E8E4DC",
+      display: "flex",
+      flexDirection: "column"
+    }}>
+      {/* Header */}
+      <div style={{
+        background: "linear-gradient(135deg, #0A0A0A 0%, #1A0A00 100%)",
+        borderBottom: "1px solid #333",
+        padding: "28px 40px 20px",
+      }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <div>
+            <div style={{ fontSize: 11, letterSpacing: "0.25em", color: "#888", textTransform: "uppercase", marginBottom: 6, fontFamily: "monospace" }}>
+              AYASS BIOSCIENCE · BIRAGAS PLATFORM
+            </div>
+            <h1 style={{ margin: 0, fontSize: 28, fontWeight: 700, color: "#F5F0E8", letterSpacing: "-0.5px" }}>
+              Investor Pitch Playbook
+            </h1>
+            <div style={{ fontSize: 13, color: "#999", marginTop: 4, fontStyle: "italic" }}>
+              From the problem that costs $2 billion to the platform that solves it
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <button onClick={() => setAudioEnabled(!audioEnabled)} style={{
+              background: audioEnabled ? "#C8102E" : "transparent",
+              color: audioEnabled ? "#fff" : "#888",
+              border: `1px solid ${audioEnabled ? "#C8102E" : "#444"}`,
+              padding: "7px 14px",
+              borderRadius: 4,
+              cursor: "pointer",
+              fontSize: 12,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              fontFamily: "monospace",
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              transition: "all 0.2s"
+            }} title={audioEnabled ? "Audio narration on" : "Audio narration off"}>
+              <span style={{ fontSize: 14 }}>{audioEnabled ? "🔊" : "🔇"}</span>
+              <span>{audioEnabled ? "ON" : "OFF"}</span>
+            </button>
+            <audio ref={audioRef} preload="auto" />
+            {["narrative", "objections"].map(t => (
+              <button key={t} onClick={() => setTab(t)} style={{
+                background: tab === t ? "#C8102E" : "transparent",
+                color: tab === t ? "#fff" : "#888",
+                border: `1px solid ${tab === t ? "#C8102E" : "#444"}`,
+                padding: "7px 18px",
+                borderRadius: 4,
+                cursor: "pointer",
+                fontSize: 12,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                fontFamily: "monospace",
+                transition: "all 0.2s"
+              }}>
+                {t === "narrative" ? "Pitch Arc" : "Objections"}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {tab === "narrative" ? (
+        <div style={{ display: "flex", flex: 1, minHeight: 0 }}>
+          {/* Sidebar */}
+          <div style={{
+            width: 220,
+            background: "#111",
+            borderRight: "1px solid #222",
+            padding: "20px 0",
+            flexShrink: 0
+          }}>
+            {sections.map((s, i) => (
+              <button key={s.id} onClick={() => setActiveSection(i)} style={{
+                display: "block",
+                width: "100%",
+                textAlign: "left",
+                background: activeSection === i ? "#1A1A1A" : "transparent",
+                border: "none",
+                borderLeft: `3px solid ${activeSection === i ? s.color : "transparent"}`,
+                padding: "14px 20px",
+                cursor: "pointer",
+                transition: "all 0.15s"
+              }}>
+                <div style={{
+                  fontSize: 10,
+                  letterSpacing: "0.2em",
+                  color: activeSection === i ? s.color : "#555",
+                  textTransform: "uppercase",
+                  fontFamily: "monospace",
+                  marginBottom: 3
+                }}>
+                  {String(i + 1).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}
+                </div>
+                <div style={{
+                  fontSize: 13,
+                  color: activeSection === i ? "#F5F0E8" : "#888",
+                  fontWeight: activeSection === i ? 600 : 400,
+                  letterSpacing: "0.01em"
+                }}>
+                  {s.label}
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Main content */}
+          <div style={{ flex: 1, padding: "36px 44px", overflowY: "auto", maxWidth: 860 }}>
+            <div style={{
+              fontSize: 10,
+              letterSpacing: "0.25em",
+              color: section.color,
+              textTransform: "uppercase",
+              fontFamily: "monospace",
+              marginBottom: 6
+            }}>
+              {section.label} · {section.subtitle}
+            </div>
+            <h2 style={{
+              fontSize: 26,
+              fontWeight: 700,
+              color: "#F5F0E8",
+              margin: "0 0 20px",
+              letterSpacing: "-0.3px",
+              lineHeight: 1.25
+            }}>
+              {section.content.headline}
+            </h2>
+
+            <div style={{
+              fontSize: 15,
+              lineHeight: 1.8,
+              color: "#C8C4BC",
+              marginBottom: 36,
+              whiteSpace: "pre-line"
+            }}>
+              {section.content.body}
+            </div>
+
+            {/* Navigation */}
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 36, paddingTop: 24, borderTop: "1px solid #222" }}>
+              <button
+                onClick={() => setActiveSection(Math.max(0, activeSection - 1))}
+                disabled={activeSection === 0}
+                style={{
+                  background: "transparent",
+                  border: "1px solid #333",
+                  color: activeSection === 0 ? "#444" : "#888",
+                  padding: "9px 20px",
+                  borderRadius: 4,
+                  cursor: activeSection === 0 ? "default" : "pointer",
+                  fontSize: 12,
+                  fontFamily: "monospace",
+                  letterSpacing: "0.1em"
+                }}
+              >
+                ← Previous
+              </button>
+              <button
+                onClick={() => setActiveSection(Math.min(sections.length - 1, activeSection + 1))}
+                disabled={activeSection === sections.length - 1}
+                style={{
+                  background: activeSection === sections.length - 1 ? "transparent" : section.color,
+                  border: `1px solid ${activeSection === sections.length - 1 ? "#333" : section.color}`,
+                  color: activeSection === sections.length - 1 ? "#444" : "#fff",
+                  padding: "9px 20px",
+                  borderRadius: 4,
+                  cursor: activeSection === sections.length - 1 ? "default" : "pointer",
+                  fontSize: 12,
+                  fontFamily: "monospace",
+                  letterSpacing: "0.1em"
+                }}
+              >
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div style={{ flex: 1, padding: "36px 44px", maxWidth: 860 }}>
+          <div style={{ fontSize: 10, letterSpacing: "0.25em", color: "#C8102E", textTransform: "uppercase", fontFamily: "monospace", marginBottom: 8 }}>
+            Handling Objections
+          </div>
+          <h2 style={{ fontSize: 24, fontWeight: 700, color: "#F5F0E8", margin: "0 0 28px", letterSpacing: "-0.3px" }}>
+            Every Hard Question. Answered.
+          </h2>
+          {objections.map((o, i) => (
+            <div key={i} style={{
+              background: activeObj === i ? "#141414" : "#0F0F0F",
+              border: `1px solid ${activeObj === i ? "#C8102E" : "#222"}`,
+              borderRadius: 6,
+              marginBottom: 12,
+              overflow: "hidden",
+              transition: "all 0.2s"
+            }}>
+              <button
+                onClick={() => setActiveObj(activeObj === i ? null : i)}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  width: "100%",
+                  background: "transparent",
+                  border: "none",
+                  padding: "18px 24px",
+                  cursor: "pointer",
+                  textAlign: "left",
+                  gap: 16
+                }}
+              >
+                <div style={{ fontSize: 14, color: activeObj === i ? "#F5F0E8" : "#C8C4BC", fontWeight: 500, lineHeight: 1.4 }}>
+                  "{o.q}"
+                </div>
+                <div style={{
+                  color: "#C8102E",
+                  fontSize: 18,
+                  flexShrink: 0,
+                  transform: activeObj === i ? "rotate(45deg)" : "none",
+                  transition: "transform 0.2s"
+                }}>
+                  +
+                </div>
+              </button>
+              {activeObj === i && (
+                <div style={{
+                  padding: "0 24px 20px",
+                  fontSize: 14,
+                  color: "#B0A898",
+                  lineHeight: 1.75,
+                  borderTop: "1px solid #222"
+                }}>
+                  <div style={{ paddingTop: 16 }}>{o.a}</div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div style={{
+        borderTop: "1px solid #1A1A1A",
+        padding: "12px 40px",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center"
+      }}>
+        <div style={{ fontSize: 11, color: "#444", fontFamily: "monospace" }}>
+          BIRAGAS · AYASS BIOSCIENCE, LLC · TEXAS
+        </div>
+        <div style={{ fontSize: 11, color: "#444", fontFamily: "monospace" }}>
+          FOR DISCUSSION PURPOSES ONLY
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const _root = ReactDOM.createRoot(document.getElementById('root'));
+_root.render(React.createElement(BiRAGASPitchGuide));
+
+const boot = document.getElementById('boot');
+if (boot) boot.remove();
+</script>
+</body>
+</html>
